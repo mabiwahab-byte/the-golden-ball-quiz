@@ -229,13 +229,15 @@ function updateAI(dt){
 }
 function updateBall(dt){
  if(ball.owner){placeBall();return}
+ const previousX=ball.x;
  ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;
  const damp=Math.pow(.985,dt*60);ball.vx*=damp;ball.vy*=damp;
  if(ball.y<65){ball.y=65;ball.vy=Math.abs(ball.vy)*.72}
  if(ball.y>535){ball.y=535;ball.vy=-Math.abs(ball.vy)*.72}
- // Keepers block shots and collect the ball.
- if(ball.x<105&&Math.abs(ball.y-keeperUser.y)<57&&ball.vx<0){ball.x=110;ball.vx=Math.abs(ball.vx)*.42;ball.vy+=(ball.y-keeperUser.y)*2.2;toast("GREAT SAVE!")}
- if(ball.x>895&&Math.abs(ball.y-keeperRival.y)<57&&ball.vx>0){ball.x=890;ball.vx=-Math.abs(ball.vx)*.42;ball.vy+=(ball.y-keeperRival.y)*2.2;toast("KEEPER SAVE!")}
+ // Only block a shot as it crosses the goalkeeper line.
+ // This avoids incorrectly saving a ball that was kicked from behind the keeper.
+ if(previousX>=105&&ball.x<105&&Math.abs(ball.y-keeperUser.y)<57&&ball.vx<0){ball.x=110;ball.vx=Math.abs(ball.vx)*.42;ball.vy+=(ball.y-keeperUser.y)*2.2;toast("GREAT SAVE!")}
+ if(previousX<=895&&ball.x>895&&Math.abs(ball.y-keeperRival.y)<57&&ball.vx>0){ball.x=890;ball.vx=-Math.abs(ball.vx)*.42;ball.vy+=(ball.y-keeperRival.y)*2.2;toast("KEEPER SAVE!")}
  // Ball pickup when it slows close to a field player.
  const nearest=nearestOwner();
  if(nearest&&Math.hypot(ball.vx,ball.vy)<410){ball.owner=nearest;ball.lastTouch=nearest;placeBall()}
