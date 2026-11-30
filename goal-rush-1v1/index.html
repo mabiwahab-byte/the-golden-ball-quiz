@@ -260,7 +260,7 @@ function update(dt){
  const speed=(keys.ShiftLeft||keys.ShiftRight)?310:225;
  movePlayer(user,dx,dy,speed*dt);
  if(ball.owner==="you")placeBall();
- else if(!ball.owner&&Math.hypot(ball.x-user.x,ball.y-user.y)<28){ball.owner="you";placeBall()}
+ else if(!ball.owner&&Math.hypot(ball.x-user.x,ball.y-user.y)<28&&Math.hypot(ball.vx,ball.vy)<120){ball.owner="you";placeBall()}
  updateAI(dt);updateBall(dt);checkGoals();updateHUD();
  if(timeLeft<=0)finish();
 }
