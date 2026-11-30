@@ -9,7 +9,7 @@
 button{font:inherit;cursor:pointer;border:0;border-radius:12px;font-weight:900}
 #game{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0%,#17435a,#061522 70%)}
 canvas{width:100%;height:100%;display:block;outline:0}
-#hud{position:absolute;inset:0;pointer-events:none;display:none}
+#hud{position:absolute;inset:0;pointer-events:none;display:none;z-index:3}
 .hudtop{position:absolute;top:12px;left:14px;right:14px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .hudbox{background:#071827dc;border:1px solid #5a7a8d77;border-radius:13px;padding:9px 13px;box-shadow:0 8px 24px #0005;backdrop-filter:blur(8px)}
 .brand{color:var(--lime);font-weight:1000;letter-spacing:1.8px;font-size:12px}
@@ -21,7 +21,7 @@ canvas{width:100%;height:100%;display:block;outline:0}
 .hudbottom{position:absolute;bottom:14px;left:14px;right:14px;display:flex;align-items:end;justify-content:space-between;gap:12px}
 .hint{font-size:11px;color:#e5f3fa;line-height:1.5}
 .hint b{color:var(--lime)}
-#shootBtn{position:absolute;right:18px;bottom:82px;pointer-events:auto;padding:17px 23px;border-radius:999px;background:var(--lime);color:#092011;font-size:15px;box-shadow:0 6px 22px #0008;border:3px solid #e6ffbf;touch-action:manipulation}#shootBtn:active{transform:scale(.94)}@media(min-width:800px){#shootBtn{right:28px;bottom:90px}}
+#shootBtn{position:absolute;right:18px;bottom:82px;pointer-events:auto;z-index:10;padding:17px 23px;border-radius:999px;background:var(--lime);color:#092011;font-size:15px;box-shadow:0 6px 22px #0008;border:3px solid #e6ffbf;touch-action:manipulation}#shootBtn:active{transform:scale(.94)}@media(min-width:800px){#shootBtn{right:28px;bottom:90px}}
 #toast{position:absolute;top:25%;left:50%;transform:translateX(-50%);font-size:clamp(21px,4vw,39px);font-weight:1000;letter-spacing:2px;color:var(--lime);text-shadow:0 4px 22px #000;opacity:0;transition:opacity .15s}
 #menu,#result,#pause{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse at 50% 10%,#1e5067df,#061522f5 72%)}
 #menu{z-index:5}
@@ -178,11 +178,11 @@ function kick(from,tx,ty,power,kind){
 }
 function shoot(){
  if(!gameOn||paused||goalPause>0)return;
- // Let a nearby loose ball be shot directly; this makes the on-screen button forgiving.
- if(ball.owner!== "you"){
-  const d=Math.hypot(ball.x-user.x,ball.y-user.y);
-  if(ball.owner===null&&d<72){ball.owner="you";user.fx=(ball.x-user.x)/(d||1);user.fy=(ball.y-user.y)/(d||1);placeBall()}
-  else {toast("GET CLOSER TO THE BALL!");return}
+ // Arcade assist: make the shot action work even when possession detection is missed.
+ if(ball.owner!=="you"){
+  user.fx=1;user.fy=0;
+  ball.owner="you";
+  placeBall();
  }
  const target=aim.x>user.x+15?aim:{x:970,y:300};
  let tx=target.x,ty=target.y;
@@ -326,7 +326,7 @@ function pauseGame(){if(!gameOn||ended)return;paused=true;$("pause").style.displ
 function worldMouse(e){aim=screenToWorld(e.clientX,e.clientY)}
 canvas.addEventListener("mousemove",worldMouse);
 canvas.addEventListener("click",()=>{if(gameOn&&!paused)shoot()});
-$("shootBtn").addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();shoot()});
+$("shootBtn").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();shoot()});
 document.addEventListener("keydown",e=>{
  if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();
  keys[e.code]=true;
