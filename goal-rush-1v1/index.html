@@ -69,7 +69,7 @@ kbd{padding:3px 6px;background:#263f55;border:1px solid #4c6b82;border-radius:5p
    <div class="clock" id="clock">2:30</div>
    <div class="scoreteam" id="cpuScore"><small>RIVAL</small>0</div>
   </div>
-  <div class="hudbox" style="text-align:right"><div class="brand" style="color:var(--cyan)">FIRST TO 5</div><div class="teamname" id="stadiumHud">CLASSIC PARK</div></div>
+  <div class="hudbox" style="text-align:right"><div class="brand" style="color:var(--cyan)">UNLIMITED GOALS</div><div class="teamname" id="stadiumHud">CLASSIC PARK</div></div>
  </div>
  <button id="shootBtn" type="button">SHOOT ⚽</button>
  <div id="toast">GOOOOOAL!</div>
@@ -81,7 +81,7 @@ kbd{padding:3px 6px;background:#263f55;border:1px solid #4c6b82;border-radius:5p
 <div id="menu"><div class="panel">
  <div class="eyebrow">⚽ ARCADE FOOTBALL • ONE PLAYER VS AI</div>
  <h1>GOAL <span>RUSH</span></h1>
- <p class="lead">Pick your team, step onto the pitch and take on an AI rival. Dribble into space, pass to your teammate or shoot past the keeper. First to five goals wins!</p>
+ <p class="lead">Pick your team, step onto the pitch and take on an AI rival. Dribble into space, pass to your teammate or shoot past the keeper. Score as many goals as you can — there is no goal limit or time limit!</p>
  <div class="sectionlabel">Choose your team</div>
  <div class="teams" id="teams"></div>
  <div class="sectionlabel">Choose your stadium</div>
@@ -90,7 +90,7 @@ kbd{padding:3px 6px;background:#263f55;border:1px solid #4c6b82;border-radius:5p
   <button class="stadium" data-stadium="night"><div class="stadiumart night"></div><b>Night Lights</b><small>Floodlights • Big match</small></button>
   <button class="stadium" data-stadium="roof"><div class="stadiumart roof"></div><b>Rooftop Arena</b><small>City view • Compact feel</small></button>
  </div>
- <div class="actions"><button class="primary" id="start">KICK OFF ⚽</button><span class="muted">2:30 match • First to 5 goals • Keyboard recommended</span></div>
+ <div class="actions"><button class="primary" id="start">KICK OFF ⚽</button><span class="muted">Unlimited match • No goal limit • Keyboard recommended</span></div>
  <div class="controls"><span><kbd>W A S D</kbd> Move</span><span><kbd>SHIFT</kbd> Sprint</span><span><kbd>SPACE</kbd> Shoot</span><span><kbd>E</kbd> Pass</span><span><kbd>MOUSE</kbd> Aim</span><span><kbd>ESC</kbd> Pause</span></div>
 </div></div>
 <div id="pause"><div>PAUSED</div><button class="primary" id="resume">RESUME MATCH</button><button class="secondary" id="quit">MAIN MENU</button></div>
@@ -129,7 +129,7 @@ function renderTeamCards(){
 function updateHUD(){
  $("myScore").innerHTML='<small>'+selected().short+'</small>'+scores[0];
  $("cpuScore").innerHTML='<small>'+rivalTeam().short+'</small>'+scores[1];
- $("clock").textContent=Math.floor(timeLeft/60)+":"+String(Math.max(0,Math.ceil(timeLeft%60))).padStart(2,"0");
+ $("clock").textContent="∞";
  $("myTeamHud").textContent=selected().name.toUpperCase();$("stadiumHud").textContent=selectedStadium==="park"?"CLASSIC PARK":selectedStadium==="night"?"NIGHT LIGHTS":"ROOFTOP ARENA";
  $("possession").textContent=ball.owner==="you"?"YOU":ball.owner==="mate"?"TEAMMATE":ball.owner==="cpu"?"RIVAL":ball.owner==="keeper-you"?"YOUR KEEPER":ball.owner==="keeper-cpu"?"RIVAL KEEPER":"LOOSE";
 }
@@ -255,14 +255,14 @@ function checkGoals(){
 function update(dt){
  if(!gameOn||paused||ended)return;
  if(goalPause>0){goalPause-=dt;if(goalPause<=0)kickoff(scores[0]>scores[1]?0:1);return}
- timeLeft=Math.max(0,timeLeft-dt);
+
  let dx=(keys.KeyD?1:0)-(keys.KeyA?1:0),dy=(keys.KeyS?1:0)-(keys.KeyW?1:0);
  const speed=(keys.ShiftLeft||keys.ShiftRight)?310:225;
  movePlayer(user,dx,dy,speed*dt);
  if(ball.owner==="you")placeBall();
  else if(!ball.owner&&Math.hypot(ball.x-user.x,ball.y-user.y)<28&&Math.hypot(ball.vx,ball.vy)<120){ball.owner="you";placeBall()}
  updateAI(dt);updateBall(dt);checkGoals();updateHUD();
- if(timeLeft<=0)finish();
+
 }
 function roundRect(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
 function drawField(){
