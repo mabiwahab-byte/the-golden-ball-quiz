@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07130f">
+<title>Dream XI — Ultimate Squad Builder</title>
+<style>
+:root{--bg:#07110f;--panel:#111e1a;--panel2:#172720;--line:#30463a;--muted:#9aac9e;--text:#f1f7f1;--green:#c9f36b;--gold:#f2d38a;--blue:#79d8ed}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -30%,#294536 0,#0b1712 48%,#07110f 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#08130ff2;border-bottom:1px solid #2c4235;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:1000;letter-spacing:.5px}.logo{height:37px;width:37px;border-radius:10px;background:linear-gradient(145deg,#efffa3,#98c94c);display:grid;place-items:center;color:#192b10;font-size:21px}.brand small{display:block;font-size:9px;color:#a8b9aa;letter-spacing:2px;margin-top:2px}
+.header-right{display:flex;gap:8px;align-items:center}.live-pill{font-size:9px;letter-spacing:1px;color:#d8f4a0;border:1px solid #647e44;background:#26391e;padding:8px 11px;border-radius:999px;font-weight:950}
+main{max-width:1500px;margin:auto;padding:22px 22px 44px}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:17px}.eyebrow{font-size:10px;letter-spacing:2.2px;color:var(--green);font-weight:1000}.hero h1{font-size:clamp(30px,4vw,44px);line-height:1;letter-spacing:-1.8px;margin:8px 0}.hero p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{border:1px solid #40584a;background:#1b2c23;color:#eaf1e9;border-radius:9px;padding:10px 13px;font-size:10px;font-weight:950}.btn:hover{filter:brightness(1.14);transform:translateY(-1px)}.btn.primary{background:var(--green);border-color:var(--green);color:#19250e}.btn.subtle{background:#15231c}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,.82fr);gap:16px;align-items:start}
+.panel{background:linear-gradient(155deg,#172720,#101a16);border:1px solid #30483a;border-radius:17px;overflow:hidden;box-shadow:0 16px 42px #0003}
+.panel-head{padding:14px 16px;border-bottom:1px solid #304538;display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h2{font-size:12px;letter-spacing:.8px;margin:0}.panel-head small{font-size:9px;color:var(--muted)}
+.squad-top{padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #283d30}
+.field{display:flex;align-items:center;gap:6px}.field label{font-size:9px;color:#9fb19f;letter-spacing:1px;font-weight:900}.field input,.field select{background:#0b1711;border:1px solid #38513f;color:#f3f6ed;padding:8px 10px;border-radius:8px;font-size:10px;min-width:0}.field input{width:130px}.field select{max-width:125px}
+.club-colors{display:flex;gap:6px}.swatch{width:19px;height:19px;border-radius:50%;border:2px solid #ffffff55;padding:0}.swatch.active{outline:2px solid white;outline-offset:2px}
+.pitch-area{padding:15px;background:#0b1711}
+.pitch{height:620px;max-height:68vw;min-height:505px;position:relative;overflow:hidden;border:4px solid #d7ead0;border-radius:10px;background:repeating-linear-gradient(90deg,#1e7048 0,#1e7048 10%,#237a4e 10%,#237a4e 20%);box-shadow:inset 0 0 55px #00180d99}
+.pitch:before{content:"";position:absolute;inset:3%;border:2px solid #d9f0d0aa;pointer-events:none}
+.halfway{position:absolute;left:3%;right:3%;top:50%;border-top:2px solid #d9f0d099}
+.center-circle{position:absolute;width:18%;aspect-ratio:1;left:41%;top:41%;border:2px solid #d9f0d099;border-radius:50%}
+.center-dot{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:#e8f5e5;transform:translate(-50%,-50%)}
+.penalty-top,.penalty-bottom{position:absolute;left:32%;width:36%;height:14%;border:2px solid #d9f0d099}
+.penalty-top{top:3%;border-top:0}.penalty-bottom{bottom:3%;border-bottom:0}
+.goal-top,.goal-bottom{position:absolute;left:43%;width:14%;height:3%;border:2px solid #d9f0d099}.goal-top{top:0;border-top:0}.goal-bottom{bottom:0;border-bottom:0}
+.pitch-watermark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(18px,3vw,34px);font-weight:1000;letter-spacing:7px;color:#e8ffe70d;pointer-events:none}
+.chem-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.chem-line{stroke:#caff69;stroke-width:2.4;stroke-dasharray:5 4;opacity:.82;filter:drop-shadow(0 1px 3px #17321a)}
+.slot{position:absolute;transform:translate(-50%,-50%);width:88px;height:118px;border:1px dashed #e7ffe1b5;border-radius:11px;background:linear-gradient(150deg,#293c2a,#14291b);color:white;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7px 4px 6px;z-index:2;box-shadow:0 7px 16px #001c0f99;transition:.15s}
+.slot:hover{transform:translate(-50%,-50%) scale(1.055);border-color:var(--green);z-index:4}
+.slot.filled{border:1px solid #e6d39c;background:linear-gradient(155deg,#a88b4d,#413d27)}
+.slot.legend{background:linear-gradient(155deg,#e4c979,#6b5526);border-color:#ffe4a3;color:#1c1b12}
+.slot.special{background:linear-gradient(155deg,#a9c2c7,#3c5860);border-color:#d7f4fa;color:#12242a}
+.slot .ovr{font-size:23px;line-height:1;font-weight:1000;align-self:flex-start;padding-left:5px;text-shadow:0 1px 4px #0003}
+.slot .position{font-size:8px;letter-spacing:1px;font-weight:1000;align-self:flex-start;padding-left:5px;margin-top:-3px}
+.slot .face{font-size:27px;line-height:1.05;filter:drop-shadow(0 3px 2px #0004)}
+.slot .pname{font-size:9px;font-weight:1000;line-height:1.08;text-align:center;max-width:82px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .nation{font-size:8px;opacity:.85;text-align:center}
+.slot .empty-plus{font-size:26px;line-height:1;font-weight:300;color:#d8f1d1}
+.slot .empty-text{font-size:8px;letter-spacing:.5px;color:#d8ebd2;font-weight:900}
+.pitch-foot{display:flex;justify-content:space-between;align-items:center;padding:10px 2px 0;color:#9db3a1;font-size:9px}.pitch-foot b{color:#e6f3e5}
+.squad-stats{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:13px 16px;border-top:1px solid #2c4033}.stat strong{display:block;font-size:20px}.stat small{font-size:8px;color:#9eae9f;letter-spacing:1.2px}.ratingbar{flex:1;min-width:130px}.bar{height:6px;background:#2b3b2e;border-radius:20px;overflow:hidden;margin-top:6px}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#78b640,#e0f58a)}
+.sidebar{display:grid;gap:14px}
+.summary{padding:14px 16px;display:grid;grid-template-columns:75px 1fr;gap:12px;align-items:center}
+.big-rating{height:70px;width:70px;border-radius:16px;background:linear-gradient(145deg,#d9eb9a,#88b54c);color:#1a2a0e;display:grid;place-items:center;text-align:center}.big-rating strong{font-size:27px;line-height:1}.big-rating small{font-size:8px;font-weight:1000;letter-spacing:1px}
+.summary h3{font-size:13px;margin:0 0 5px}.summary p{font-size:9px;color:var(--muted);line-height:1.5;margin:0 0 8px}
+.chem-value{display:flex;justify-content:space-between;font-size:9px;color:#d8e9cd;font-weight:900}.chem-meter{height:5px;background:#2a3d2e;border-radius:9px;overflow:hidden;margin-top:5px}.chem-meter span{height:100%;width:0;background:linear-gradient(90deg,#7da843,#d2f37a);display:block}
+.player-panel{min-height:500px}
+.player-controls{padding:12px 13px;border-bottom:1px solid #2a4032}
+.search{width:100%;border:1px solid #3b5543;background:#0b1711;color:white;border-radius:8px;padding:9px 10px;font-size:10px;outline:none;margin-bottom:8px}
+.filters{display:flex;gap:5px;flex-wrap:wrap}.filter{border:1px solid #3a5141;background:#17271d;color:#a9bcaa;border-radius:99px;padding:6px 9px;font-size:8px;font-weight:950}.filter.active{background:#314722;border-color:#92bd54;color:#e7ffb5}
+.player-list{display:grid;gap:7px;padding:10px;max-height:600px;overflow:auto}
+.player-option{width:100%;display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:9px;border:1px solid #32483a;background:#14231a;color:#f1f8ee;border-radius:10px;padding:7px;text-align:left}
+.player-option:hover{border-color:#a9d65d;background:#1b3021}.player-option:disabled{opacity:.3;cursor:not-allowed}
+.mini-card{height:60px;width:49px;border-radius:7px;background:linear-gradient(150deg,#d7c17b,#66542e);color:#1f2115;display:flex;flex-direction:column;justify-content:space-between;padding:4px}
+.mini-card.present{background:linear-gradient(150deg,#b4d0d1,#4a7074);color:#112427}
+.mini-card .mini-ovr{font-size:16px;line-height:1;font-weight:1000}.mini-card .mini-pos{font-size:7px;font-weight:1000}.mini-card .mini-face{font-size:14px;align-self:center}.mini-card .mini-flag{font-size:9px;align-self:flex-end}
+.player-info b{display:block;font-size:10px}.player-info small{display:block;font-size:8px;color:#9eb39f;margin-top:3px}.player-info .era{font-size:7px;color:#d4e49c;letter-spacing:1px;font-weight:1000}
+.add-hint{font-size:9px;color:#91a597;text-align:center;padding:14px 8px;line-height:1.5}
+.chem-legend{display:flex;gap:10px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid #2b4033;font-size:8px;color:#9fb29f}
+.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#caff69;margin-right:4px}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.sidebar{grid-template-columns:1fr 1fr}.player-panel{grid-column:1/-1}.player-list{max-height:360px;grid-template-columns:repeat(2,minmax(0,1fr))}.pitch{max-height:none}}
+@media(max-width:650px){header{padding:0 12px}.live-pill{display:none}main{padding:18px 11px 32px}.hero{display:block}.hero-actions{justify-content:flex-start;margin-top:13px}.sidebar{grid-template-columns:1fr}.player-panel{grid-column:auto}.player-list{grid-template-columns:1fr;max-height:420px}.pitch{height:600px;min-height:590px}.slot{width:66px;height:102px}.slot .ovr{font-size:20px}.slot .face{font-size:22px}.slot .pname{font-size:8px;max-width:62px}.slot .nation{font-size:7px}.squad-top{gap:8px}.field input{width:112px}.pitch-area{padding:8px}}
+@media print{body{background:white;color:black}header,.hero-actions,.sidebar,.squad-top,.pitch-foot,.squad-stats button{display:none!important}main{padding:0}.layout{display:block}.panel{box-shadow:none;border:0}.pitch{print-color-adjust:exact;-webkit-print-color-adjust:exact;height:650px;max-height:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><span class="logo">XI</span><span>DREAM XI<small>ULTIMATE SQUAD BUILDER</small></span></div>
+ <div class="header-right"><span class="live-pill">PAST & PRESENT PLAYERS</span><button class="btn subtle" id="resetTop">RESET SQUAD</button></div>
+</header>
+<main>
+ <section class="hero">
+  <div><div class="eyebrow">YOUR CLUB. YOUR RULES.</div><h1>Build Your Dream XI.</h1><p>Pick your favourite players from football history and today. Find chemistry, choose a formation and create your perfect team.</p></div>
+  <div class="hero-actions"><button class="btn" id="autoBuild">✦ BEST XI</button><button class="btn primary" id="printSquad">SAVE / PRINT XI ↗</button></div>
+ </section>
+ <section class="layout">
+  <div class="panel">
+   <div class="panel-head"><h2>MY ULTIMATE TEAM</h2><small id="formationLabel">4-3-3 HOLDING</small></div>
+   <div class="squad-top">
+    <div class="field"><label for="teamName">CLUB NAME</label><input id="teamName" maxlength="20" value="DREAM FC"></div>
+    <div class="field"><label for="formation">FORMATION</label><select id="formation"><option value="433">4-3-3 Holding</option><option value="442">4-4-2</option><option value="4231">4-2-3-1</option><option value="352">3-5-2</option><option value="424">4-2-4</option><option value="343">3-4-3</option><option value="451">4-5-1</option></select></div>
+    <div class="field"><label>KIT</label><div class="club-colors" id="clubColors"><button class="swatch active" data-color="#caff69" style="background:#caff69"></button><button class="swatch" data-color="#f14b4b" style="background:#f14b4b"></button><button class="swatch" data-color="#47a9ed" style="background:#47a9ed"></button><button class="swatch" data-color="#f0c54c" style="background:#f0c54c"></button><button class="swatch" data-color="#b18af2" style="background:#b18af2"></button></div></div>
+   </div>
+   <div class="pitch-area">
+    <div class="pitch" id="pitch">
+     <div class="halfway"></div><div class="center-circle"></div><div class="center-dot"></div><div class="penalty-top"></div><div class="penalty-bottom"></div><div class="goal-top"></div><div class="goal-bottom"></div><div class="pitch-watermark">DREAM XI</div>
+     <svg class="chem-svg" id="chemLines" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="pitch-foot"><span>SELECT ANY POSITION TO PICK A PLAYER</span><b id="filledCount">0 / 11 PLAYERS</b></div>
+   </div>
+   <div class="squad-stats">
+    <div class="stat"><strong id="teamRating">—</strong><small>TEAM OVR</small></div>
+    <div class="stat"><strong id="chemistry">0</strong><small>CHEMISTRY / 33</small></div>
+    <div class="stat"><strong id="playerCount">0</strong><small>PLAYERS PICKED</small></div>
+    <div class="ratingbar"><div class="bar"><span id="ratingBar"></span></div></div>
+   </div>
+  </div>
+  <aside class="sidebar">
+   <div class="panel summary">
+    <div class="big-rating"><div><strong id="bigRating">—</strong><small>OVR</small></div></div>
+    <div><h3 id="summaryTitle">Your squad starts here</h3><p id="summaryText">Choose players for all 11 positions to complete your Dream XI.</p><div class="chem-value"><span>TEAM CHEMISTRY</span><b id="chemLabel">0 / 33</b></div><div class="chem-meter"><span id="chemMeter"></span></div></div>
+   </div>
+   <div class="panel player-panel">
+    <div class="panel-head"><h2>PLAYER PICKER</h2><small id="availableCount">70 PLAYERS</small></div>
+    <div class="player-controls">
+     <input id="search" class="search" placeholder="Search player, nation or club..." autocomplete="off">
+     <div class="filters" id="filters"><button class="filter active" data-filter="all">ALL</button><button class="filter" data-filter="legend">ICONS & LEGENDS</button><button class="filter" data-filter="present">CURRENT STARS</button><button class="filter" data-filter="gk">GOALKEEPERS</button></div>
+    </div>
+    <div class="player-list" id="playerList"></div>
+    <div class="chem-legend"><span><i class="legend-dot"></i>Strong chemistry link</span><span>Past + present mix welcome</span></div>
+   </div>
+  </aside>
+ </section>
+</main>
+<div id="pickerModal" style="display:none;position:fixed;inset:0;z-index:20;background:#020906dc;place-items:center;padding:15px">
+ <div class="panel" style="width:min(520px,100%);max-height:85vh;overflow:hidden">
+  <div class="panel-head"><div><h2 id="modalTitle">CHOOSE PLAYER</h2><small id="modalSubtitle">Choose a player for this position</small></div><button class="btn" id="closeModal">✕</button></div>
+  <div style="padding:10px 13px"><input id="modalSearch" class="search" placeholder="Search available players..."></div>
+  <div class="player-list" id="modalList" style="max-height:62vh;overflow:auto"></div>
+ </div>
+</div>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const players=[
+{name:"Gianluigi Buffon",nation:"Italy",flag:"🇮🇹",club:"Juventus",pos:["GK"],ovr:95,era:"legend",face:"🧤",style:"icon"},
+{name:"Iker Casillas",nation:"Spain",flag:"🇪🇸",club:"Real Madrid",pos:["GK"],ovr:94,era:"legend",face:"🧤",style:"icon"},
+{name:"Lev Yashin",nation:"Soviet Union",flag:"🇷🇺",club:"Dynamo Moscow",pos:["GK"],ovr:96,era:"legend",face:"🧤",style:"icon"},
+{name:"Manuel Neuer",nation:"Germany",flag:"🇩🇪",club:"Bayern Munich",pos:["GK"],ovr:94,era:"present",face:"🧤"},
+{name:"Alisson Becker",nation:"Brazil",flag:"🇧🇷",club:"Liverpool",pos:["GK"],ovr:91,era:"present",face:"🧤"},
+{name:"Thibaut Courtois",nation:"Belgium",flag:"🇧🇪",club:"Real Madrid",pos:["GK"],ovr:93,era:"present",face:"🧤"},
+{name:"Cafu",nation:"Brazil",flag:"🇧🇷",club:"AC Milan",pos:["RB","RWB"],ovr:94,era:"legend",face:"🇧🇷",style:"icon"},
+{name:"Philipp Lahm",nation:"Germany",flag:"🇩🇪",club:"Bayern Munich",pos:["RB","LB"],ovr:94,era:"legend",face:"🇩🇪",style:"icon"},
+{name:"Dani Alves",nation:"Brazil",flag:"🇧🇷",club:"Barcelona",pos:["RB"],ovr:93,era:"legend",face:"🇧🇷",style:"icon"},
+{name:"Achraf Hakimi",nation:"Morocco",flag:"🇲🇦",club:"Paris SG",pos:["RB","RWB"],ovr:90,era:"present",face:"🇲🇦"},
+{name:"Trent Alexander-Arnold",nation:"England",flag:"🏴",club:"Real Madrid",pos:["RB","CM"],ovr:91,era:"present",face:"🏴"},
+{name:"Roberto Carlos",nation:"Brazil",flag:"🇧🇷",club:"Real Madrid",pos:["LB","LWB"],ovr:95,era:"legend",face:"🇧🇷",style:"icon"},
+{name:"Paolo Maldini",nation:"Italy",flag:"🇮🇹",club:"AC Milan",pos:["LB","CB"],ovr:97,era:"legend",face:"🇮🇹",style:"icon"},
+{name:"Ashley Cole",nation:"England",flag:"🏴",club:"Chelsea",pos:["LB"],ovr:92,era:"legend",face:"🏴",style:"icon"},
+{name:"Virgil van Dijk",nation:"Netherlands",flag:"🇳🇱",club:"Liverpool",pos:["CB"],ovr:94,era:"present",face:"🇳🇱"},
+{name:"Sergio Ramos",nation:"Spain",flag:"🇪🇸",club:"Real Madrid",pos:["CB"],ovr:95,era:"legend",face:"🇪🇸",style:"icon"},
+{name:"Franco Baresi",nation:"Italy",flag:"🇮🇹",club:"AC Milan",pos:["CB"],ovr:96,era:"legend",face:"🇮🇹",style:"icon"},
+{name:"Fabio Cannavaro",nation:"Italy",flag:"🇮🇹",club:"Real Madrid",pos:["CB"],ovr:94,era:"legend",face:"🇮🇹",style:"icon"},
+{name:"Rio Ferdinand",nation:"England",flag:"🏴",club:"Manchester United",pos:["CB"],ovr:92,era:"legend",face:"🏴",style:"icon"},
+{name:"Rúben Dias",nation:"Portugal",flag:"🇵🇹",club:"Manchester City",pos:["CB"],ovr:90,era:"present",face:"🇵🇹"},
+{name:"William Saliba",nation:"France",flag:"🇫🇷",club:"Arsenal",pos:["CB"],ovr:89,era:"present",face:"🇫🇷"},
+{name:"Vincent Kompany",nation:"Belgium",flag:"🇧🇪",club:"Manchester City",pos:["CB"],ovr:92,era:"legend",face:"🇧🇪",style:"icon"},
+{name:"Steven Gerrard",nation:"England",flag:"🏴",club:"Liverpool",pos:["CM","CDM","CAM"],ovr:96,era:"legend",face:"🏴",style:"icon"},
+{name:"Xavi",nation:"Spain",flag:"🇪🇸",club:"Barcelona",pos:["CM","CDM"],ovr:96,era:"legend",face:"🇪🇸",style:"icon"},
+{name:"Andrés Iniesta",nation:"Spain",flag:"🇪🇸",club:"Barcelona",pos:["CM","CAM"],ovr:97,era:"legend",face:"🇪🇸",style:"icon"},
+{name:"Zinedine Zidane",nation:"France",flag:"🇫🇷",club:"Real Madrid",pos:["CM","CAM"],ovr:97,era:"legend",face:"🇫🇷",style:"icon"},
+{name:"Luka Modrić",nation:"Croatia",flag:"🇭🇷",club:"AC Milan",pos:["CM"],ovr:92,era:"present",face:"🇭🇷"},
+{name:"Kevin De Bruyne",nation:"Belgium",flag:"🇧🇪",club:"Napoli",pos:["CM","CAM"],ovr:96,era:"present",face:"🇧🇪"},
+{name:"Jude Bellingham",nation:"England",flag:"🏴",club:"Real Madrid",pos:["CM","CAM"],ovr:93,era:"present",face:"🏴"},
+{name:"Pedri",nation:"Spain",flag:"🇪🇸",club:"Barcelona",pos:["CM"],ovr:91,era:"present",face:"🇪🇸"},
+{name:"Rodri",nation:"Spain",flag:"🇪🇸",club:"Manchester City",pos:["CDM","CM"],ovr:94,era:"present",face:"🇪🇸"},
+{name:"Patrick Vieira",nation:"France",flag:"🇫🇷",club:"Arsenal",pos:["CDM","CM"],ovr:94,era:"legend",face:"🇫🇷",style:"icon"},
+{name:"Frank Lampard",nation:"England",flag:"🏴",club:"Chelsea",pos:["CM","CAM"],ovr:94,era:"legend",face:"🏴",style:"icon"},
+{name:"Toni Kroos",nation:"Germany",flag:"🇩🇪",club:"Real Madrid",pos:["CM","CDM"],ovr:95,era:"legend",face:"🇩🇪",style:"icon"},
+{name:"Kaká",nation:"Brazil",flag:"🇧🇷",club:"AC Milan",pos:["CAM","CF"],ovr:94,era:"legend",face:"🇧🇷",style:"icon"},
+{name:"Ronaldinho",nation:"Brazil",flag:"🇧🇷",club:"Barcelona",pos:["CAM","LW"],ovr:96,era:"legend",face:"🇧🇷",style:"icon"},
+{name:"Diego Maradona",nation:"Argentina",flag:"🇦🇷",club:"Napoli",pos:["CAM","CF"],ovr:98,era:"legend",face:"🇦🇷",style:"icon"},
+{name:"Pelé",nation:"Brazil",flag:"🇧🇷",club:"Santos",pos:["ST","CF","CAM"],ovr:99,era:"legend",face:"🇧🇷",style:"icon"},
+{name:"Lionel Messi",nation:"Argentina",flag:"🇦🇷",club:"Inter Miami",pos:["RW","CF","CAM"],ovr:99,era:"present",face:"🇦🇷",style:"icon"},
+{name:"Cristiano Ronaldo",nation:"Portugal",flag:"🇵🇹",club:"Al-Nassr",pos:["ST","LW"],ovr:98,era:"present",face:"🇵🇹",style:"icon"},
+{name:"Mohamed Salah",nation:"Egypt",flag:"🇪🇬",club:"Liverpool",pos:["RW"],ovr:94,era:"present",face:"🇪🇬"},
+{name:"Bukayo Saka",nation:"England",flag:"🏴",club:"Arsenal",pos:["RW","RM"],ovr:91,era:"present",face:"🏴"},
+{name:"Lamine Yamal",nation:"Spain",flag:"🇪🇸",club:"Barcelona",pos:["RW"],ovr:92,era:"present",face:"🇪🇸"},
+{name:"Gareth Bale",nation:"Wales",flag:"🏴",club:"Real Madrid",pos:["RW","LW"],ovr:93,era:"legend",face:"🏴",style:"icon"},
+{name:"George Best",nation:"Northern Ireland",flag:"🇬🇧",club:"Manchester United",pos:["RW","LW"],ovr:96,era:"legend",face:"🇬🇧",style:"icon"},
+{name:"Vinícius Júnior",nation:"Brazil",flag:"🇧🇷",club:"Real Madrid",pos:["LW"],ovr:94,era:"present",face:"🇧🇷"},
+{name:"Kylian Mbappé",nation:"France",flag:"🇫🇷",club:"Real Madrid",pos:["LW","ST"],ovr:96,era:"present",face:"🇫🇷"},
+{name:"Neymar",nation:"Brazil",flag:"🇧🇷",club:"Santos",pos:["LW","CAM"],ovr:94,era:"present",face:"🇧🇷"},
+{name:"Thierry Henry",nation:"France",flag:"🇫🇷",club:"Arsenal",pos:["ST","LW"],ovr:97,era:"legend",face:"🇫🇷",style:"icon"},
+{name:"Ronaldo Nazário",nation:"Brazil",flag:"🇧🇷",club:"Real Madrid",pos:["ST","CF"],ovr:98,era:"legend",face:"🇧🇷",style:"icon"},
+{name:"Didier Drogba",nation:"Ivory Coast",flag:"🇨🇮",club:"Chelsea",pos:["ST"],ovr:94,era:"legend",face:"🇨🇮",style:"icon"},
+{name:"Robert Lewandowski",nation:"Poland",flag:"🇵🇱",club:"Barcelona",pos:["ST"],ovr:94,era:"present",face:"🇵🇱"},
+{name:"Erling Haaland",nation:"Norway",flag:"🇳🇴",club:"Manchester City",pos:["ST"],ovr:96,era:"present",face:"🇳🇴"},
+{name:"Harry Kane",nation:"England",flag:"🏴",club:"Bayern Munich",pos:["ST"],ovr:94,era:"present",face:"🏴"},
+{name:"Samuel Eto'o",nation:"Cameroon",flag:"🇨🇲",club:"Barcelona",pos:["ST","RW"],ovr:94,era:"legend",face:"🇨🇲",style:"icon"},
+{name:"Sadio Mané",nation:"Senegal",flag:"🇸🇳",club:"Al-Nassr",pos:["LW","ST"],ovr:92,era:"present",face:"🇸🇳"},
+{name:"Luis Suárez",nation:"Uruguay",flag:"🇺🇾",club:"Inter Miami",pos:["ST"],ovr:94,era:"legend",face:"🇺🇾",style:"icon"},
+{name:"Wayne Rooney",nation:"England",flag:"🏴",club:"Manchester United",pos:["ST","CF","CAM"],ovr:95,era:"legend",face:"🏴",style:"icon"},
+{name:"Arjen Robben",nation:"Netherlands",flag:"🇳🇱",club:"Bayern Munich",pos:["RW"],ovr:94,era:"legend",face:"🇳🇱",style:"icon"},
+{name:"Thiago Silva",nation:"Brazil",flag:"🇧🇷",club:"Chelsea",pos:["CB"],ovr:92,era:"legend",face:"🇧🇷",style:"icon"},
+{name:"David Beckham",nation:"England",flag:"🏴",club:"Manchester United",pos:["RM","CM"],ovr:93,era:"legend",face:"🏴",style:"icon"},
+{name:"Son Heung-min",nation:"South Korea",flag:"🇰🇷",club:"LAFC",pos:["LW","ST"],ovr:90,era:"present",face:"🇰🇷"},
+{name:"Mat Ryan",nation:"Australia",flag:"🇦🇺",club:"Australia",pos:["GK"],ovr:84,era:"present",face:"🇦🇺"}
+];
+const formations={
+433:{name:"4-3-3 Holding",slots:[["GK",50,92],["LB",18,76],["CB",39,79],["CB",61,79],["RB",82,76],["CM",30,57],["CDM",50,63],["CM",70,57],["LW",18,30],["ST",50,20],["RW",82,30]]},
+442:{name:"4-4-2",slots:[["GK",50,92],["LB",18,76],["CB",39,79],["CB",61,79],["RB",82,76],["LM",15,53],["CM",38,58],["CM",62,58],["RM",85,53],["ST",39,22],["ST",61,22]]},
+4231:{name:"4-2-3-1",slots:[["GK",50,92],["LB",18,76],["CB",39,79],["CB",61,79],["RB",82,76],["CDM",39,64],["CDM",61,64],["LW",18,38],["CAM",50,43],["RW",82,38],["ST",50,20]]},
+352:{name:"3-5-2",slots:[["GK",50,92],["CB",25,79],["CB",50,81],["CB",75,79],["LM",12,54],["CM",33,60],["CDM",50,65],["CM",67,60],["RM",88,54],["ST",38,22],["ST",62,22]]},
+424:{name:"4-2-4",slots:[["GK",50,92],["LB",18,76],["CB",39,79],["CB",61,79],["RB",82,76],["CM",39,61],["CM",61,61],["LW",15,34],["ST",39,19],["ST",61,19],["RW",85,34]]},
+343:{name:"3-4-3",slots:[["GK",50,92],["CB",25,79],["CB",50,81],["CB",75,79],["LM",15,57],["CM",39,62],["CM",61,62],["RM",85,57],["LW",18,29],["ST",50,19],["RW",82,29]]},
+451:{name:"4-5-1",slots:[["GK",50,92],["LB",18,76],["CB",39,79],["CB",61,79],["RB",82,76],["LM",14,54],["CM",33,60],["CDM",50,64],["CM",67,60],["RM",86,54],["ST",50,19]]}
+};
+const compatible={GK:["GK"],LB:["LB","LWB"],RB:["RB","RWB"],CB:["CB"],LWB:["LWB","LB"],RWB:["RWB","RB"],CDM:["CDM","CM"],CM:["CM","CDM","CAM"],CAM:["CAM","CM","CF"],LM:["LM","LW","LWB"],RM:["RM","RW","RWB"],LW:["LW","LM"],RW:["RW","RM"],ST:["ST","CF"],CF:["CF","ST","CAM"]};
+let formation="433",squad=Array(11).fill(null),filter="all",kit="#caff69",clubName="DREAM FC",activeSlot=0,searchMode="main";
+function isFilled(p){return p!==null&&p!==undefined}
+function usedNames(){return squad.filter(isFilled).map(p=>p.name)}
+function positionFit(player,role){return player.pos.some(p=>(compatible[role]||[role]).includes(p))}
+function chemistry(){
+ const picked=squad.filter(isFilled);let total=0;
+ picked.forEach((p,i)=>{let links=0;for(let j=0;j<squad.length;j++){if(i===j||!isFilled(squad[j]))continue;const q=squad[j];if(p.nation===q.nation)links+=2;else if(p.club===q.club)links+=1}total+=Math.min(3,links)});
+ return Math.min(33,total);
+}
+function teamOverall(){let p=squad.filter(isFilled);return p.length?Math.round(p.reduce((a,b)=>a+b.ovr,0)/p.length):null}
+function cardType(p){return p.style==="icon"?"legend":p.era==="present"?"special":"legend"}
+function lineSVG(){
+ const svg=$("chemLines");svg.innerHTML="";
+ const slots=formations[formation].slots;let ns="http://www.w3.org/2000/svg";
+ for(let i=0;i<slots.length;i++){if(!isFilled(squad[i]))continue;for(let j=i+1;j<slots.length;j++){if(!isFilled(squad[j]))continue;let a=squad[i],b=squad[j];if(a.nation===b.nation||a.club===b.club){let line=document.createElementNS(ns,"line");line.setAttribute("x1",slots[i][1]);line.setAttribute("y1",100-slots[i][2]);line.setAttribute("x2",slots[j][1]);line.setAttribute("y2",100-slots[j][2]);line.setAttribute("class","chem-line");svg.appendChild(line)}}}
+}
+function renderPitch(){
+ const pitch=$("pitch");pitch.querySelectorAll(".slot").forEach(e=>e.remove());
+ formations[formation].slots.forEach(([role,x,y],i)=>{
+  const p=squad[i],el=document.createElement("button");
+  el.className="slot "+(isFilled(p)?"filled "+cardType(p):"");
+  el.style.left=x+"%";el.style.top=(100-y)+"%";el.style.setProperty("--accent",kit);
+  if(isFilled(p)){
+   el.innerHTML='<span class="ovr">'+p.ovr+'</span><span class="position">'+p.pos[0]+'</span><span class="face">'+p.face+'</span><span class="pname">'+p.name+'</span><span class="nation">'+p.flag+' '+p.nation+'</span>';
+   el.title=p.name+" · "+p.ovr+" OVR · Click to replace";
+  }else{
+   el.innerHTML='<span class="empty-plus">＋</span><span class="position">'+role+'</span><span class="empty-text">ADD PLAYER</span><span class="nation">EMPTY SLOT</span>';
+   el.title="Add a "+role;
+  }
+  el.addEventListener("click",()=>openPicker(i));
+  pitch.appendChild(el);
+ });
+ lineSVG();
+ $("formationLabel").textContent=formations[formation].name.toUpperCase();
+ const n=squad.filter(isFilled).length,ovr=teamOverall(),chem=chemistry();
+ $("filledCount").textContent=n+" / 11 PLAYERS";
+ $("teamRating").textContent=ovr===null?"—":ovr;
+ $("bigRating").textContent=ovr===null?"—":ovr;
+ $("chemistry").textContent=chem;
+ $("chemLabel").textContent=chem+" / 33";
+ $("chemMeter").style.width=(chem/33*100)+"%";
+ $("ratingBar").style.width=(ovr||0)+"%";
+ $("playerCount").textContent=n;
+ $("summaryTitle").textContent=n===11?clubName+" IS READY!":n===0?"Your squad starts here":n+" players selected";
+ $("summaryText").textContent=n===11?"Your Dream XI is complete. Check your chemistry links and save your squad.":"Pick "+(11-n)+" more player"+(11-n===1?"":"s")+" to complete your starting XI.";
+ $("teamName").value=clubName;
+}
+function playerOption(p,disabled,attr){
+ const type=p.era==="legend"?"":"present";
+ return '<button class="player-option" '+(disabled?"disabled":"")+' '+attr+'><span class="mini-card '+type+'"><span class="mini-ovr">'+p.ovr+'</span><span class="mini-pos">'+p.pos[0]+'</span><span class="mini-face">'+p.face+'</span><span class="mini-flag">'+p.flag+'</span></span><span class="player-info"><b>'+p.name+'</b><small>'+p.nation+' · '+p.club+'</small><span class="era">'+(p.era==="legend"?"ICON / LEGEND":"CURRENT STAR")+'</span></span><b style="font-size:10px;color:#d5eca0">'+p.ovr+'</b></button>';
+}
+function listPlayers(targetRole,modal){
+ const q=$(modal?"modalSearch":"search").value.toLowerCase().trim();
+ let list=players.filter(p=>{
+  const filterOk=filter==="all"||(filter==="legend"&&p.era==="legend")||(filter==="present"&&p.era==="present")||(filter==="gk"&&p.pos.includes("GK"));
+  const queryOk=!q||(p.name+" "+p.nation+" "+p.club+" "+p.pos.join(" ")).toLowerCase().includes(q);
+  const roleOk=!targetRole||positionFit(p,targetRole);
+  return filterOk&&queryOk&&roleOk;
+ }).sort((a,b)=>b.ovr-a.ovr);
+ if(!modal){
+  $("availableCount").textContent=list.length+" PLAYERS";
+  $("playerList").innerHTML=list.length?list.map(p=>playerOption(p,usedNames().includes(p.name),'data-player="'+p.name.replace(/"/g,"&quot;")+'"')).join(""):'<div class="add-hint">No players match your search.</div>';
+  $("playerList").querySelectorAll("[data-player]").forEach(btn=>btn.addEventListener("click",()=>{const p=players.find(x=>x.name===btn.dataset.player);if(p){const idx=squad.findIndex(x=>!isFilled(x));if(idx>=0&&positionFit(p,formations[formation].slots[idx][0])){squad[idx]=p;refresh()}else if(idx<0)openPicker(0)}}));
+ }else{
+  $("modalList").innerHTML=list.length?list.map(p=>playerOption(p,usedNames().includes(p.name),'data-modal-player="'+p.name.replace(/"/g,"&quot;")+'"')).join(""):'<div class="add-hint">No available players for this position. Try another filter.</div>';
+  $("modalList").querySelectorAll("[data-modal-player]").forEach(btn=>btn.addEventListener("click",()=>{const p=players.find(x=>x.name===btn.dataset.modalPlayer);if(p&&!usedNames().includes(p.name)){squad[activeSlot]=p;$("pickerModal").style.display="none";refresh()}}));
+ }
+}
+function renderList(){listPlayers(null,false)}
+function openPicker(index){
+ activeSlot=index;const role=formations[formation].slots[index][0];
+ $("modalTitle").textContent="SELECT YOUR "+role;
+ $("modalSubtitle").textContent="Choose a player who can play "+role+". Cards already in your XI are locked.";
+ $("modalSearch").value="";
+ $("pickerModal").style.display="grid";
+ listPlayers(role,true);
+}
+function save(){try{localStorage.setItem("fc26DreamXI",JSON.stringify({formation,squad:squad.map(p=>p?p.name:null),clubName,kit}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem("fc26DreamXI")||"null");if(!s)return;formation=formations[s.formation]?s.formation:"433";clubName=s.clubName||clubName;kit=s.kit||kit;squad=(s.squad||[]).map(n=>players.find(p=>p.name===n)||null);while(squad.length<11)squad.push(null)}catch(e){}}
+function refresh(){renderPitch();renderList();save()}
+function autoBuild(){
+ squad=Array(11).fill(null);let used=new Set();
+ formations[formation].slots.forEach(([role],i)=>{
+  const choices=players.filter(p=>positionFit(p,role)&&!used.has(p.name)).sort((a,b)=>b.ovr-a.ovr);
+  let p=choices[0];if(p){squad[i]=p;used.add(p.name)}
+ });
+ refresh();
+}
+function reset(){squad=Array(11).fill(null);refresh()}
+$("formation").addEventListener("change",e=>{formation=e.target.value;reset()});
+$("teamName").addEventListener("input",e=>{clubName=e.target.value;save()});
+$("clubColors").querySelectorAll("[data-color]").forEach(b=>b.addEventListener("click",()=>{kit=b.dataset.color;$("clubColors").querySelectorAll(".swatch").forEach(x=>x.classList.toggle("active",x===b));save()}));
+$("filters").querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;$("filters").querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderList()}));
+$("search").addEventListener("input",renderList);$("modalSearch").addEventListener("input",()=>listPlayers(formations[formation].slots[activeSlot][0],true));
+$("closeModal").onclick=()=>$("pickerModal").style.display="none";
+$("pickerModal").addEventListener("click",e=>{if(e.target===$("pickerModal"))$("pickerModal").style.display="none"});
+$("autoBuild").onclick=autoBuild;$("resetTop").onclick=()=>{if(confirm("Clear your Dream XI?"))reset()};
+$("printSquad").onclick=()=>window.print();
+load();$("formation").value=formation;$("teamName").value=clubName;$("clubColors").querySelectorAll(".swatch").forEach(b=>b.classList.toggle("active",b.dataset.color===kit));refresh();
+})();
+</script>
+</body>
+</html>
