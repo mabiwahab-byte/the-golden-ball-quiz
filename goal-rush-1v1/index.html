@@ -245,7 +245,6 @@ function updateBall(dt){
 function scoreGoal(side){
  scores[side]++;updateHUD();toast(side===0?"GOOOOOAL!":"RIVAL SCORES!");
  ball.owner=null;ball.vx=0;ball.vy=0;goalPause=1.35;
- if(scores[side]>=5){finish();return}
 }
 function checkGoals(){
  if(ball.x>978&&ball.y>225&&ball.y<375){scoreGoal(0);return}
