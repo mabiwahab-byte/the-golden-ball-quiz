@@ -48,7 +48,7 @@
 .player-card:hover{border-color:#6ee8e2;background:#16415a}.card-rating{width:37px;height:46px;flex:none;background:linear-gradient(145deg,#e4ca79,#8c6225);color:#1a160b;border-radius:5px;display:grid;place-items:center;font-size:17px;font-weight:950}.card-copy{min-width:0}.card-copy b{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-copy small{font-size:9px;color:#b8c8d9}
 .custom-box{border-top:1px solid #ffffff2a;margin-top:13px;padding-top:13px}.custom-box h3{font-size:12px;margin:0 0 9px}.custom-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.rating-line{display:flex;align-items:center;gap:8px}.rating-line input{flex:1;accent-color:#62e6e0}.rating-line b{color:#62e6e0}
 .squad-footer{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:11px;color:#d5deea}
-@media(max-width:900px){.stage{grid-template-columns:1fr}.formation-list{padding:18px;display:grid;grid-template-columns:1fr 1fr}.preview-panel{padding:22px}.builder-stage{grid-template-columns:1fr}.builder-right{border-left:0;border-top:1px solid #ffffff26}.builder-pitch{min-height:430px}}
+.captain-panel{background:linear-gradient(135deg,#4c3b14,#1d2a3d);border:1px solid #f4d36a88;border-radius:10px;padding:15px;margin:12px 0 14px;box-shadow:0 8px 20px #0003}.captain-label{font-size:10px;font-weight:950;letter-spacing:1.2px;color:#ffe18a}.captain-name{font-size:20px;font-weight:950;margin-top:7px}.captain-role{font-size:11px;color:#e2d8b4;margin-top:4px}.draw-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.draw-stat{background:#0a1c32;border:1px solid #ffffff26;border-radius:8px;padding:12px}.draw-stat strong{display:block;font-size:22px;color:#6ce3e3}.draw-stat span{font-size:10px;color:#c2cedb}.recent-title{font-size:12px;margin:18px 0 8px}.recent-draws{display:flex;flex-direction:column;gap:7px;max-height:220px;overflow:auto}.draw-entry{display:flex;align-items:center;gap:9px;padding:8px;background:#102947;border:1px solid #ffffff20;border-radius:7px}.draw-rating{width:35px;height:40px;display:grid;place-items:center;flex:none;border-radius:5px;background:linear-gradient(145deg,#e4ca79,#8c6225);color:#1a160b;font-weight:950}.draw-copy{min-width:0;flex:1}.draw-copy b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.draw-copy small{font-size:9px;color:#b8c8d9}.draw-captain{font-size:9px;color:#ffe18a;font-weight:900}.empty-draw{font-size:11px;color:#b9cfe0;padding:12px;background:#0a1c32;border-radius:7px}.draft-instructions{background:#07162977;border:1px solid #ffffff22;border-radius:8px;padding:12px;margin-top:15px}.draft-instructions b{font-size:10px;letter-spacing:1px;color:#71e6e2}.draft-instructions p{font-size:10px;line-height:1.5;color:#d1d9e6;margin:7px 0 0}.slot .captain-mark{font-size:9px;font-weight:950;color:#ffdf83;text-shadow:0 1px 4px #000;background:#4a3514d9;border:1px solid #ffe18a77;border-radius:8px;padding:2px 6px}.slot.captain .shirt{background:linear-gradient(145deg,#ffe58d,#a66f19);color:#291c04;filter:drop-shadow(0 0 9px #ffd45c)}.slot:not(.captain):hover .shirt{filter:drop-shadow(0 0 8px #62e6e0);transform:translateY(-2px)}.slot .shirt{transition:.14s}\n@media(max-width:900px){.stage{grid-template-columns:1fr}.formation-list{padding:18px;display:grid;grid-template-columns:1fr 1fr}.preview-panel{padding:22px}.builder-stage{grid-template-columns:1fr}.builder-right{border-left:0;border-top:1px solid #ffffff26}.builder-pitch{min-height:430px}}
 @media(max-width:560px){.shell{padding:25px 12px}.page-title{gap:10px}.page-title h1{font-size:19px}.logo{width:43px;height:43px}.formation-list{grid-template-columns:1fr;padding:12px}.formation-option{min-height:70px;padding:10px 14px}.mini-pitch{width:85px;height:49px}.preview-panel{padding:18px 9px}.pitch{min-height:350px}.shirt{width:27px;height:37px}.builder-left,.builder-right{padding:14px}.builder-pitch{min-height:360px}.slot .shirt{width:30px;height:40px}.player-list{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -62,7 +62,16 @@
 </section>
 <section class="builder-stage" id="builderScreen">
 <div class="builder-left"><div class="builder-top"><div><h2 id="builderTitle">Your Draft — 4-4-1-1</h2><div class="subtle">Select a shirt on the pitch, then choose any player</div></div><button class="button ghost" id="backFormations">‹ FORMATIONS</button></div><div class="pitch builder-pitch" id="builderPitch"><div class="boxline top"></div><div class="boxline bottom"></div></div><div class="squad-footer"><span id="count">0 / 11 players selected</span><span id="ratingAvg">Squad rating: —</span><button class="button ghost" id="clearXI">CLEAR XI</button></div></div>
-<div class="builder-right"><h3 class="right-title">Choose your players</h3><div class="selecting" id="selecting">Select a shirt to fill that position.</div><input class="search" id="search" placeholder="Search Messi, Mbappé, Salah..."><div class="controls"><select class="field-select" id="filter"><option value="all">All positions</option><option value="GK">Goalkeepers</option><option value="DEF">Defenders</option><option value="MID">Midfielders</option><option value="ATT">Attackers</option></select><select class="field-select" id="sort"><option value="high">Highest rated</option><option value="low">Lowest rated</option><option value="az">A–Z</option></select></div><div class="player-list" id="playerList"></div><div class="custom-box"><h3>CREATE A CUSTOM PLAYER CARD</h3><input class="field-input" id="customName" placeholder="Player name"><div class="custom-grid"><select class="field-select" id="customPos"><option>ST</option><option>LW</option><option>RW</option><option>CF</option><option>CAM</option><option>CM</option><option>CDM</option><option>LM</option><option>RM</option><option>LB</option><option>RB</option><option>CB</option><option>GK</option></select><select class="field-select" id="customVersion"><option>Gold Rare</option><option>Icon</option><option>Hero</option><option>Team of the Year</option><option>Team of the Season</option><option>Team of the Week</option><option>Promo / Special</option><option>Evolution</option><option>Silver</option><option>Bronze</option></select></div><div class="rating-line"><input id="customRating" type="range" min="1" max="99" value="90"><b id="ratingVal">90</b></div><button class="button primary" id="addCustom" style="width:100%;margin-top:10px">ADD PLAYER TO XI</button></div></div>
+<div class="builder-right">
+<h3 class="right-title">Random Draft</h3>
+<div class="selecting" id="selecting">FIRST: click any position on the pitch to choose your captain. A random player will be drawn for that role.</div>
+<div class="captain-panel" id="captainPanel"><div class="captain-label">★ YOUR CAPTAIN</div><div class="captain-name" id="captainName">Not selected yet</div><div class="captain-role" id="captainRole">Choose a position on the pitch</div></div>
+<div class="draw-stats"><div class="draw-stat"><strong id="drawCount">0 / 11</strong><span>players drafted</span></div><div class="draw-stat"><strong id="remainingCount">11</strong><span>positions left</span></div></div>
+<h4 class="recent-title">Latest random picks</h4>
+<div class="recent-draws" id="recentDraws"><div class="empty-draw">Your random player picks will appear here.</div></div>
+<div class="draft-instructions"><b>HOW TO DRAFT</b><p>1. Click any position to draw your captain.</p><p>2. Click each other position to draw a random player for that role.</p><p>3. Tap a filled position to reroll that player. Your captain stays captain.</p></div>
+<button class="button primary" id="resetDraft" style="width:100%;margin-top:14px">RESET DRAFT</button>
+</div>
 </section>
 <div class="bottom-hint" id="bottomHint"><span><i class="key">›</i> Select</span><span><i class="key">‹</i> Back</span></div>
 </div>
@@ -83,22 +92,76 @@ const miniDots={'4-4-1-1':[[50,12],[50,30],[15,55],[38,55],[62,55],[85,55],[17,8
 const players=[
 ['Kylian Mbappé','ST',92,'Real Madrid','France','Gold Rare'],['Erling Haaland','ST',91,'Manchester City','Norway','Gold Rare'],['Lionel Messi','RW',86,'Inter Miami','Argentina','Gold Rare'],['Cristiano Ronaldo','ST',85,'Al Nassr','Portugal','Gold Rare'],['Mohamed Salah','RW',91,'Liverpool','Egypt','Gold Rare'],['Vinícius Jr','LW',90,'Real Madrid','Brazil','Gold Rare'],['Jude Bellingham','CAM',90,'Real Madrid','England','Gold Rare'],['Kevin De Bruyne','CM',90,'Manchester City','Belgium','Gold Rare'],['Rodri','CDM',91,'Manchester City','Spain','Gold Rare'],['Virgil van Dijk','CB',90,'Liverpool','Netherlands','Gold Rare'],['Alisson','GK',89,'Liverpool','Brazil','Gold Rare'],['Bukayo Saka','RW',89,'Arsenal','England','Gold Rare'],['Lamine Yamal','RW',89,'Barcelona','Spain','Gold Rare'],['Harry Kane','ST',90,'Bayern Munich','England','Gold Rare'],['Pedri','CM',89,'Barcelona','Spain','Gold Rare'],['Federico Valverde','CM',89,'Real Madrid','Uruguay','Gold Rare'],['Rúben Dias','CB',88,'Manchester City','Portugal','Gold Rare'],['Achraf Hakimi','RB',89,'Paris Saint-Germain','Morocco','Gold Rare'],['Thibaut Courtois','GK',89,'Real Madrid','Belgium','Gold Rare'],['Neymar Jr','LW',87,'Santos','Brazil','Gold Rare'],['Sadio Mané','LW',86,'Al Nassr','Senegal','Gold Rare'],['Zinedine Zidane','CAM',94,'Icon','France','Icon'],['Pelé','ST',95,'Icon','Brazil','Icon'],['Ronaldinho','LW',93,'Icon','Brazil','Icon'],['Ronaldo Nazário','ST',94,'Icon','Brazil','Icon'],['Diego Maradona','CAM',95,'Icon','Argentina','Icon'],['Thierry Henry','ST',93,'Icon','France','Icon'],['Steven Gerrard','CM',92,'Icon','England','Icon'],['Xavi','CM',92,'Icon','Spain','Icon'],['Andrés Iniesta','CM',92,'Icon','Spain','Icon'],['Paolo Maldini','CB',94,'Icon','Italy','Icon'],['Roberto Carlos','LB',91,'Icon','Brazil','Icon'],['Franz Beckenbauer','CB',93,'Icon','Germany','Icon'],['Didier Drogba','ST',91,'Hero','Ivory Coast','Hero'],['David Beckham','RM',92,'Icon','England','Icon'],['Iker Casillas','GK',92,'Icon','Spain','Icon'],['Cafu','RB',92,'Icon','Brazil','Icon'],['Kaká','CAM',91,'Icon','Brazil','Icon'],['Wayne Rooney','ST',91,'Icon','England','Icon'],['Luis Suárez','ST',89,'Inter Miami','Uruguay','Gold Rare'],['Son Heung-min','LW',87,'LAFC','South Korea','Gold Rare'],['Cole Palmer','CAM',87,'Chelsea','England','Gold Rare'],['Declan Rice','CDM',87,'Arsenal','England','Gold Rare'],['Jamal Musiala','CAM',89,'Bayern Munich','Germany','Gold Rare'],['Virgil van Dijk TOTY','CB',96,'Liverpool','Netherlands','Team of the Year'],['Mohamed Salah TOTY','RW',95,'Liverpool','Egypt','Team of the Year'],['Kylian Mbappé TOTY','ST',97,'Real Madrid','France','Team of the Year'],['Lionel Messi Special','RW',99,'Inter Miami','Argentina','Promo / Special'],['Cristiano Ronaldo Special','ST',98,'Al Nassr','Portugal','Promo / Special']
 ].map((p,i)=>({id:i,name:p[0],pos:p[1],rating:p[2],club:p[3],nation:p[4],version:p[5]}));
-let formation='4-4-1-1',lineup=Array(11).fill(null),selectedSlot=0,customId=10000;
+let formation='4-4-1-1',lineup=Array(11).fill(null),selectedSlot=0,captainSlot=null,recentDraws=[];
 const $=id=>document.getElementById(id);
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function positions(){return formations[formation].flat()}
 function makeShirt(pos,name=''){return '<div class="shirt">D</div><div class="position-tag">'+esc(pos)+'</div>'+(name?'<div class="player-label">'+esc(name)+'</div>':'')}
 function renderPreview(){const f=$('formationPitch');f.querySelectorAll('.pitch-row').forEach(e=>e.remove());formations[formation].forEach(row=>{let r=document.createElement('div');r.className='pitch-row';row.forEach(pos=>{let s=document.createElement('div');s.className='shirt-wrap';s.innerHTML=makeShirt(pos);r.appendChild(s)});f.appendChild(r)});$('previewTitle').textContent='Formation: '+formation;$('previewHint').textContent='Select this formation to start building your Ultimate Draft.'}
 function renderFormationList(){let box=$('formationList');box.innerHTML='';Object.keys(formations).forEach(name=>{let b=document.createElement('button');b.className='formation-option'+(name===formation?' active':'');let mini=document.createElement('div');mini.className='mini-pitch';(miniDots[name]||miniDots['4-4-1-1']).forEach(([x,y])=>{let d=document.createElement('i');d.className='dot';d.style.left=x+'%';d.style.top=y+'%';mini.appendChild(d)});let t=document.createElement('span');t.className='formation-name';t.textContent=name;b.append(mini,t);b.onclick=()=>{formation=name;renderFormationList();renderPreview()};box.appendChild(b)})}
-function renderBuilderPitch(){let pitch=$('builderPitch');pitch.querySelectorAll('.pitch-row').forEach(e=>e.remove());let idx=0;formations[formation].forEach(row=>{let r=document.createElement('div');r.className='pitch-row';row.forEach(pos=>{let i=idx++,p=lineup[i],b=document.createElement('button');b.className='slot'+(i===selectedSlot?' selected':'');b.innerHTML='<div class="shirt">'+(p?esc(p.rating):'D')+'</div><div class="position-tag">'+esc(pos)+'</div>'+(p?'<div class="player-label">'+esc(p.name)+'</div>':'');b.title=p?p.name+' — click to choose a replacement':'Choose '+pos;b.onclick=()=>{selectedSlot=i;renderBuilderPitch();renderPlayers()};r.appendChild(b)});pitch.appendChild(r)});let filled=lineup.filter(Boolean),average=filled.length?Math.round(filled.reduce((sum,p)=>sum+p.rating,0)/filled.length):'—';$('count').textContent=filled.length+' / 11 players selected';$('ratingAvg').textContent='Squad rating: '+average;$('builderTitle').textContent='Your Draft — '+formation;let target=positions()[selectedSlot];$('selecting').textContent='Filling position '+target+' · Slot '+(selectedSlot+1)+' of 11'}
-function categoryMatch(p,f){if(f==='all')return true;if(f==='GK')return p.pos==='GK';if(f==='DEF')return ['LB','RB','CB','LWB','RWB'].includes(p.pos);if(f==='MID')return ['CAM','CM','CDM','LM','RM'].includes(p.pos);if(f==='ATT')return ['ST','CF','LW','RW'].includes(p.pos);return true}
-function renderPlayers(){let q=$('search').value.toLowerCase().trim(),f=$('filter').value,arr=players.filter(p=>(p.name.toLowerCase().includes(q)||p.club.toLowerCase().includes(q)||p.nation.toLowerCase().includes(q))&&categoryMatch(p,f));if($('sort').value==='high')arr.sort((a,b)=>b.rating-a.rating);if($('sort').value==='low')arr.sort((a,b)=>a.rating-b.rating);if($('sort').value==='az')arr.sort((a,b)=>a.name.localeCompare(b.name));let list=$('playerList');list.innerHTML='';arr.forEach(p=>{let b=document.createElement('button');b.className='player-card';b.innerHTML='<span class="card-rating">'+p.rating+'<small style="font-size:9px;display:block">'+esc(p.pos)+'</small></span><span class="card-copy"><b>'+esc(p.name)+'</b><small>'+esc(p.club)+' · '+esc(p.version)+'</small></span>';b.onclick=()=>putPlayer(p);list.appendChild(b)});if(!arr.length)list.innerHTML='<div class="subtle">No player found. Add a custom card below.</div>'}
-function putPlayer(p){let existing=lineup.findIndex(x=>x&&x.id===p.id);if(existing>=0&&existing!==selectedSlot)lineup[existing]=null;lineup[selectedSlot]={...p};let next=lineup.findIndex(x=>!x);if(next>=0)selectedSlot=next;renderBuilderPitch();renderPlayers()}
-function startDraft(){lineup=Array(11).fill(null);selectedSlot=0;$('formationScreen').style.display='none';$('builderScreen').style.display='grid';$('bottomHint').style.display='none';$('topMode').textContent='Build Your XI';$('stepTitle').textContent='Build Your XI';$('filter').value='all';renderBuilderPitch();renderPlayers()}
-$('chooseFormation').onclick=startDraft;$('backFormations').onclick=()=>{$('builderScreen').style.display='none';$('formationScreen').style.display='grid';$('bottomHint').style.display='flex';$('topMode').textContent='Pick Formation';$('stepTitle').textContent='Pick Formation';renderFormationList();renderPreview()};
-$('clearXI').onclick=()=>{lineup=Array(11).fill(null);selectedSlot=0;renderBuilderPitch();renderPlayers()};
-$('search').oninput=renderPlayers;$('filter').onchange=renderPlayers;$('sort').onchange=renderPlayers;$('customRating').oninput=()=>{$('ratingVal').textContent=$('customRating').value};
-$('addCustom').onclick=()=>{let name=$('customName').value.trim();if(!name){$('customName').focus();return}putPlayer({id:customId++,name,pos:$('customPos').value,rating:Number($('customRating').value),club:'Custom Card',nation:'',version:$('customVersion').value});$('customName').value=''};
+function baseName(name){return String(name).replace(/ (TOTY|Special)$/,'').trim().toLowerCase()}
+const compatible={
+ GK:['GK'],CB:['CB'],LB:['LB','LWB','CB'],RB:['RB','RWB','CB'],LWB:['LWB','LB','LM','CB'],RWB:['RWB','RB','RM','CB'],
+ CM:['CM','CDM','CAM'],CDM:['CDM','CM'],CAM:['CAM','CM'],LAM:['CAM','CM','LW'],RAM:['CAM','CM','RW'],
+ LM:['LM','LW','CM','RM'],RM:['RM','RW','CM','LM'],ST:['ST','CF'],CF:['CF','ST','CAM'],
+ LW:['LW','LF','ST'],RW:['RW','RF','ST'],LF:['LW','ST'],RF:['RW','ST']
+};
+function randomPlayerForSlot(slotIndex){
+ const role=positions()[slotIndex];
+ const used=new Set(lineup.map((p,i)=>p&&i!==slotIndex?baseName(p.name):null).filter(Boolean));
+ const available=players.filter(p=>!used.has(baseName(p.name)));
+ const exact=available.filter(p=>p.pos===role);
+ const suitable=available.filter(p=>(compatible[role]||[]).includes(p.pos));
+ const pool=exact.length?exact:(suitable.length?suitable:available);
+ if(!pool.length)return null;
+ return pool[Math.floor(Math.random()*pool.length)];
+}
+function renderBuilderPitch(){
+ let pitch=$('builderPitch');pitch.querySelectorAll('.pitch-row').forEach(e=>e.remove());let idx=0;
+ formations[formation].forEach(row=>{let r=document.createElement('div');r.className='pitch-row';row.forEach(pos=>{
+  let i=idx++,p=lineup[i],isCaptain=i===captainSlot,b=document.createElement('button');
+  b.className='slot'+(i===selectedSlot?' selected':'')+(isCaptain?' captain':'');
+  b.innerHTML='<div class="shirt">'+(p?esc(p.rating):'＋')+'</div><div class="position-tag">'+esc(pos)+'</div>'+(p?'<div class="player-label">'+esc(p.name)+'</div>':'<div class="player-label">CLICK TO DRAW</div>')+(isCaptain?'<div class="captain-mark">★ CAPTAIN</div>':'');
+  b.title=p?(isCaptain?'Captain: ':'')+p.name+' — click to reroll':'Click to draw a random '+pos;
+  b.onclick=()=>drawPosition(i);r.appendChild(b)
+ });pitch.appendChild(r)});
+ let filled=lineup.filter(Boolean),average=filled.length?Math.round(filled.reduce((sum,p)=>sum+p.rating,0)/filled.length):'—';
+ $('count').textContent=filled.length+' / 11 players selected';$('ratingAvg').textContent='Squad rating: '+average;$('builderTitle').textContent='Your Draft — '+formation;
+}
+function renderDraftPanel(message){
+ let filled=lineup.filter(Boolean),captain=captainSlot===null?null:lineup[captainSlot];
+ $('drawCount').textContent=filled.length+' / 11';$('remainingCount').textContent=11-filled.length;
+ $('captainName').textContent=captain?captain.name:'Not selected yet';
+ $('captainRole').textContent=captain?'Position: '+positions()[captainSlot]+' · '+captain.rating+' OVR':'Choose a position on the pitch';
+ $('captainPanel').style.opacity=captain?'1':'.72';
+ if(message){$('selecting').textContent=message}
+ else if(captainSlot===null){$('selecting').textContent='FIRST: click any position on the pitch to choose your captain. A random player will be drawn for that role.'}
+ else if(filled.length===11){$('selecting').textContent='Your XI is complete! Click any position to reroll its player. Your captain stays marked.'}
+ else{$('selecting').textContent='Captain selected! Now click any empty position to draw a random player for that role.'}
+ $('recentDraws').innerHTML=recentDraws.length?recentDraws.map(x=>'<div class="draw-entry"><div class="draw-rating">'+x.player.rating+'</div><div class="draw-copy"><b>'+esc(x.player.name)+'</b><small>'+esc(x.role)+' · '+esc(x.player.version)+'</small></div>'+(x.captain?'<span class="draw-captain">★ CAPTAIN</span>':'')+'</div>').join(''):'<div class="empty-draw">Your random player picks will appear here.</div>';
+}
+function drawPosition(i){
+ selectedSlot=i;
+ const firstCaptain=captainSlot===null;
+ const p=randomPlayerForSlot(i);
+ if(!p){$('selecting').textContent='No more unique players are available. Reset the draft to start again.';return}
+ lineup[i]={...p};
+ if(firstCaptain)captainSlot=i;
+ const role=positions()[i],isCaptain=i===captainSlot;
+ recentDraws.unshift({player:p,role,captain:isCaptain});recentDraws=recentDraws.slice(0,8);
+ renderBuilderPitch();
+ if(firstCaptain)renderDraftPanel('★ '+p.name+' is your captain! Now click another position to draw a random player.');
+ else renderDraftPanel(isCaptain?'Captain rerolled: '+p.name+'. Your captain is still marked.':'You drew '+p.name+' for '+role+'. Click another position to keep drafting.');
+}
+function resetDraft(){
+ lineup=Array(11).fill(null);selectedSlot=0;captainSlot=null;recentDraws=[];
+ renderBuilderPitch();renderDraftPanel('Draft reset! Click any position to choose your captain first.');
+}
+function startDraft(){resetDraft();$('formationScreen').style.display='none';$('builderScreen').style.display='grid';$('bottomHint').style.display='none';$('topMode').textContent='Build Your XI';$('stepTitle').textContent='Build Your XI';renderDraftPanel()}
+$('chooseFormation').onclick=startDraft;
+$('backFormations').onclick=()=>{$('builderScreen').style.display='none';$('formationScreen').style.display='grid';$('bottomHint').style.display='flex';$('topMode').textContent='Pick Formation';$('stepTitle').textContent='Pick Formation';renderFormationList();renderPreview()};
+$('clearXI').onclick=resetDraft;
+$('resetDraft').onclick=resetDraft;
 renderFormationList();renderPreview();
 </script>
 </body></html>
