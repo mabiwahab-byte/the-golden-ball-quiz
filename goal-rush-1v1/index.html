@@ -101,6 +101,7 @@ kbd{padding:3px 6px;background:#263f55;border:1px solid #4c6b82;border-radius:5p
 "use strict";
 const canvas=document.getElementById("pitch"),ctx=canvas.getContext("2d"),$=id=>document.getElementById(id);
 const W=1000,H=600;
+const fieldCanvas=document.createElement("canvas"),fieldCtx=fieldCanvas.getContext("2d");
 const teams=[
  {name:"Liverpool",short:"LIV",color:"#c8102e",trim:"#f6dfb5"},
  {name:"Arsenal",short:"ARS",color:"#e32636",trim:"#f1cf7a"},
@@ -115,7 +116,7 @@ const arenas={park:{top:"#20804d",bottom:"#176b42",line:"#d9f4df",crowd:"#173e50
 let selectedTeam=0,selectedStadium="park",gameOn=false,paused=false,ended=false;
 let user,rival,mate,keeperUser,keeperRival,ball,scores=[0,0],timeLeft=150,goalPause=0,last=0,aim={x:850,y:300},keys={},toastLife=0,scale=1,offsetX=0,offsetY=0;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function fit(){const dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);scale=Math.min(canvas.width/W,canvas.height/H);offsetX=(canvas.width-W*scale)/2;offsetY=(canvas.height-H*scale)/2}
+function fit(){const dpr=Math.min(1.5,window.devicePixelRatio||1);canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);scale=Math.min(canvas.width/W,canvas.height/H);offsetX=(canvas.width-W*scale)/2;offsetY=(canvas.height-H*scale)/2}
 window.addEventListener("resize",fit);fit();
 function screenToWorld(x,y){const r=canvas.getBoundingClientRect(),dpr=canvas.width/r.width;return {x:(x-r.left)*dpr/scale-offsetX/scale,y:(y-r.top)*dpr/scale-offsetY/scale}}
 function fieldPos(x,y){return {x:clamp(x,70,930),y:clamp(y,80,520)}}
@@ -264,64 +265,65 @@ function update(dt){
 
 }
 function roundRect(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
-function drawField(){
+function drawField(target=target){
  const arena=arenas[selectedStadium];
  // Deep stadium bowl with layered seating and bright perimeter lighting.
- const bg=ctx.createLinearGradient(0,0,0,H);
+ const bg=target.createLinearGradient(0,0,0,H);
  bg.addColorStop(0,selectedStadium==="night"?"#07152c":"#18394a");
  bg.addColorStop(.48,arena.crowd);bg.addColorStop(1,"#071a25");
- ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ target.fillStyle=bg;target.fillRect(0,0,W,H);
  for(let row=0;row<5;row++){
-  ctx.fillStyle=row%2?"#ffffff0a":"#00000018";
-  ctx.fillRect(0,18+row*13,W,8);
+  target.fillStyle=row%2?"#ffffff0a":"#00000018";
+  target.fillRect(0,18+row*13,W,8);
   for(let x=12;x<W;x+=24){
-   ctx.fillStyle=["#d8e8ed","#baff63","#f4c66a","#7bb9df"][((x/24|0)+row)%4]+"55";
-   ctx.fillRect(x,20+row*13,7,5);
+   target.fillStyle=["#d8e8ed","#baff63","#f4c66a","#7bb9df"][((x/24|0)+row)%4]+"55";
+   target.fillRect(x,20+row*13,7,5);
   }
  }
  // Stadium roof and floodlights.
- ctx.fillStyle="#06121c";ctx.fillRect(0,0,W,16);ctx.fillRect(0,H-16,W,16);
+ target.fillStyle="#06121c";target.fillRect(0,0,W,16);target.fillRect(0,H-16,W,16);
  [[65,55],[935,55],[65,545],[935,545]].forEach(([x,y])=>{
-  const glow=ctx.createRadialGradient(x,y,3,x,y,105);
+  const glow=target.createRadialGradient(x,y,3,x,y,105);
   glow.addColorStop(0,selectedStadium==="night"?"#e9fbff55":"#ffffff28");
   glow.addColorStop(1,"#ffffff00");
-  ctx.fillStyle=glow;ctx.fillRect(x-105,y-105,210,210);
-  ctx.fillStyle="#effaff";ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();
+  target.fillStyle=glow;target.fillRect(x-105,y-105,210,210);
+  target.fillStyle="#effaff";target.beginPath();target.arc(x,y,5,0,Math.PI*2);target.fill();
  });
  // Grass base, alternating mowing bands and subtle texture.
  roundRect(30,48,940,504,18,"#0b171d","#b9d7d4");
- const grass=ctx.createLinearGradient(0,55,0,545);
+ const grass=target.createLinearGradient(0,55,0,545);
  grass.addColorStop(0,arena.top);grass.addColorStop(1,arena.bottom);
  roundRect(43,61,914,478,10,grass);
  for(let i=0;i<12;i++){
-  ctx.fillStyle=i%2?"#ffffff0a":"#001e1110";
-  ctx.fillRect(46+i*76,64,76,472);
+  target.fillStyle=i%2?"#ffffff0a":"#001e1110";
+  target.fillRect(46+i*76,64,76,472);
  }
  for(let i=0;i<190;i++){
   const x=48+(i*137)%904,y=65+(i*71)%470;
-  ctx.fillStyle=i%2?"#d7f6d00b":"#001a100b";ctx.fillRect(x,y,2,2);
+  target.fillStyle=i%2?"#d7f6d00b":"#001a100b";target.fillRect(x,y,2,2);
  }
  // Crisp, slightly glowing pitch markings.
- ctx.save();ctx.shadowColor="#eaffed55";ctx.shadowBlur=5;
- ctx.strokeStyle=arena.line;ctx.lineWidth=3;
- ctx.strokeRect(70,82,860,436);
- ctx.beginPath();ctx.moveTo(500,82);ctx.lineTo(500,518);ctx.stroke();
- ctx.beginPath();ctx.arc(500,300,76,0,Math.PI*2);ctx.stroke();
- ctx.fillStyle=arena.line;ctx.beginPath();ctx.arc(500,300,4,0,Math.PI*2);ctx.fill();
- ctx.strokeRect(70,190,135,220);ctx.strokeRect(70,235,55,130);
- ctx.strokeRect(795,190,135,220);ctx.strokeRect(875,235,55,130);
- ctx.beginPath();ctx.arc(185,300,4,0,Math.PI*2);ctx.arc(815,300,4,0,Math.PI*2);ctx.fill();
- ctx.restore();
+ target.save();target.shadowColor="#eaffed55";target.shadowBlur=5;
+ target.strokeStyle=arena.line;target.lineWidth=3;
+ target.strokeRect(70,82,860,436);
+ target.beginPath();target.moveTo(500,82);target.lineTo(500,518);target.stroke();
+ target.beginPath();target.arc(500,300,76,0,Math.PI*2);target.stroke();
+ target.fillStyle=arena.line;target.beginPath();target.arc(500,300,4,0,Math.PI*2);target.fill();
+ target.strokeRect(70,190,135,220);target.strokeRect(70,235,55,130);
+ target.strokeRect(795,190,135,220);target.strokeRect(875,235,55,130);
+ target.beginPath();target.arc(185,300,4,0,Math.PI*2);target.arc(815,300,4,0,Math.PI*2);target.fill();
+ target.restore();
  // Goals with visible net grids and posts.
  [[25,239,45,122],[930,239,45,122]].forEach(([x,y,w,h])=>{
-  ctx.fillStyle="#dceff0";ctx.fillRect(x,y,w,h);
-  ctx.fillStyle="#18313c";ctx.fillRect(x+4,y+4,w-8,h-8);
-  ctx.strokeStyle="#e9ffffaa";ctx.lineWidth=1;
-  for(let nx=x+8;nx<x+w-3;nx+=9){ctx.beginPath();ctx.moveTo(nx,y+4);ctx.lineTo(nx,y+h-4);ctx.stroke()}
-  for(let ny=y+8;ny<y+h-3;ny+=9){ctx.beginPath();ctx.moveTo(x+4,ny);ctx.lineTo(x+w-4,ny);ctx.stroke()}
-  ctx.strokeStyle="#ffffff";ctx.lineWidth=4;ctx.strokeRect(x,y,w,h);
+  target.fillStyle="#dceff0";target.fillRect(x,y,w,h);
+  target.fillStyle="#18313c";target.fillRect(x+4,y+4,w-8,h-8);
+  target.strokeStyle="#e9ffffaa";target.lineWidth=1;
+  for(let nx=x+8;nx<x+w-3;nx+=9){target.beginPath();target.moveTo(nx,y+4);target.lineTo(nx,y+h-4);target.stroke()}
+  for(let ny=y+8;ny<y+h-3;ny+=9){target.beginPath();target.moveTo(x+4,ny);target.lineTo(x+w-4,ny);target.stroke()}
+  target.strokeStyle="#ffffff";target.lineWidth=4;target.strokeRect(x,y,w,h);
  });
 }
+function rebuildFieldCache(){fieldCanvas.width=W;fieldCanvas.height=H;drawField(fieldCtx)}
 function drawPlayer(p,color,trim,label,isUser){
  ctx.save();ctx.translate(p.x,p.y);
  // Soft contact shadow and directional ground shadow.
@@ -372,10 +374,9 @@ function drawBall(){
  ctx.restore();
 }
 function render(){
- const dpr=Math.min(2,window.devicePixelRatio||1);
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
  ctx.setTransform(scale,0,0,scale,offsetX,offsetY);
- drawField();
+ ctx.drawImage(fieldCanvas,0,0);
  drawKeeper(keeperUser,"#58c7ff");drawKeeper(keeperRival,"#ff8a6b");
  drawPlayer(mate,selected().trim,selected().color,"10",false);
  drawPlayer(rival,rivalTeam().color,rivalTeam().trim,"9",false);
@@ -405,10 +406,10 @@ document.addEventListener("keydown",e=>{
  else if(e.code==="Escape"&&paused){paused=false;$("pause").style.display="none";last=performance.now();requestAnimationFrame(loop)}
 });
 document.addEventListener("keyup",e=>{keys[e.code]=false});
-document.querySelectorAll("[data-stadium]").forEach(b=>b.onclick=()=>{selectedStadium=b.dataset.stadium;document.querySelectorAll("[data-stadium]").forEach(x=>x.classList.toggle("selected",x===b))});
+document.querySelectorAll("[data-stadium]").forEach(b=>b.onclick=()=>{selectedStadium=b.dataset.stadium;document.querySelectorAll("[data-stadium]").forEach(x=>x.classList.toggle("selected",x===b));rebuildFieldCache();render()});
 $("start").onclick=startMatch;$("resume").onclick=()=>{paused=false;$("pause").style.display="none";last=performance.now();requestAnimationFrame(loop)};
 $("quit").onclick=showMenu;$("again").onclick=startMatch;$("back").onclick=showMenu;
-renderTeamCards();render();
+renderTeamCards();rebuildFieldCache();render();
 })();
 </script>
 </body>
